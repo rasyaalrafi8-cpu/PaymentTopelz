@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Topelzz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            perspective: 1000px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            z-index: 0;
+        }
+
+        .card:hover {
+            transform: rotateY(5deg) rotateX(5deg);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .method {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid #eee;
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+
+        .method:hover {
+            transform: translateZ(10px) translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: #764ba2;
+        }
+
+        .method i {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #764ba2;
+        }
+
+        .method span {
+            display: block;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .dana-btn {
+            background: linear-gradient(135deg, #00a3e0, #008ccf);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+            z-index: 1;
+        }
+
+        .dana-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .dana-btn:hover:before {
+            left: 100%;
+        }
+
+        .dana-btn:hover {
+            transform: translateZ(10px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 163, 224, 0.3);
+        }
+
+        .dana-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dana-info p {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .dana-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #00a3e0;
+            letter-spacing: 1px;
+        }
+
+        .animation-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .floating-item {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="animation-container">
+                <div class="floating-item" style="width: 80px; height: 80px; top: 10%; left: 10%; animation: float 15s infinite linear;"></div>
+                <div class="floating-item" style="width: 50px; height: 50px; top: 70%; left: 80%; animation: float 12s infinite linear reverse;"></div>
+                <div class="floating-item" style="width: 30px; height: 30px; top: 30%; left: 70%; animation: float 10s infinite linear;"></div>
+                <div class="floating-item" style="width: 40px; height: 40px; top: 60%; left: 20%; animation: float 18s infinite linear reverse;"></div>
+            </div>
+            
+            <div class="header">
+                <h1>Payment Gateway</h1>
+                <p>Pilih metode pembayaran yang Anda inginkan</p>
+            </div>
+            
+            <div class="payment-methods">
+                <div class="method">
+                    <i class="fab fa-cc-visa"></i>
+                    <span>Credit Card</span>
+                </div>
+                <div class="method">
+                    <i class="fab fa-paypal"></i>
+                    <span>PayPal</span>
+                </div>
+                <div class="method">
+                    <i class="fab fa-google-pay"></i>
+                    <span>Google Pay</span>
+                </div>
+                <div class="method">
+                    <i class="fab fa-apple-pay"></i>
+                    <span>Apple Pay</span>
+                </div>
+            </div>
+            
+            <button class="dana-btn" onclick="processPayment()">
+                <i class="fas fa-money-bill-wave"></i> Bayar dengan DANA
+            </button>
+            
+            <div class="dana-info">
+                <p>Atau transfer manual ke nomor DANA:</p>
+                <p class="dana-number">081266385747</p>
+                <p>a.n. [Nama Pemilik]</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function processPayment() {
+            alert('Redirecting to DANA payment gateway...');
+            // Dalam implementasi nyata, ini akan mengarahkan ke halaman pembayaran DANA
+            // window.location.href = 'https://dana.link/payment?number=081266385747';
+        }
+        
+        // Efek 3D dengan mouse movement
+        document.querySelector('.card').addEventListener('mousemove', (e) => {
+            const card = e.currentTarget;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateY = (x - centerX) / centerX * 5;
+            const rotateX = (centerY - y) / centerY * 5;
+            
+            card.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+        });
+        
+        document.querySelector('.card').addEventListener('mouseleave', () => {
+            document.querySelector('.card').style.transform = 'rotateY(0) rotateX(0)';
+        });
+    </script>
+</body>
+</html>
